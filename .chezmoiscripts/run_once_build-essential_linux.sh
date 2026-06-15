@@ -3,7 +3,7 @@ set -eu
 
 # Only run if apt is available
 if ! command -v apt-get >/dev/null 2>&1; then
-    exit 0
+  exit 0
 fi
 
 # Install build-essential for Treesitter and other native builds

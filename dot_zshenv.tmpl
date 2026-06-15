@@ -3,7 +3,7 @@ ZDOTDIR="$HOME/.config/zsh"
 # --- Paths ---
 export PATH="$HOME/.local/bin:$PATH"
 
-## Homebrew is OS-specific
+# --- Homebrew (OS-specific) ---
 {{ if eq .chezmoi.os "darwin" -}}
   export PATH="/opt/homebrew/bin:$PATH"
 {{ else if eq .chezmoi.os "linux" -}}
