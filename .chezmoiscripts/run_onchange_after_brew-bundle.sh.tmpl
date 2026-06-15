@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Re-run whenever the Brewfile changes.
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+
 # ensure brew is available in this shell
 if command -v brew >/dev/null 2>&1; then
   :
