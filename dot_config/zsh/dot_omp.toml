@@ -1,0 +1,92 @@
+"$schema" = "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json"
+console_title_template = "{{if .Root}}(Admin){{end}} {{.PWD}}"
+version = 3
+
+[[blocks]]
+alignment = "left"
+type = "prompt"
+newline = true
+
+  [[blocks.segments]]
+  foreground = "#81A1C1"
+  style = "plain"
+  type = "path"
+  template = "{{ .Path }}"
+
+    [blocks.segments.properties]
+    style = "agnoster_short"
+    max_depth = 2
+    hide_root_location = true
+    gitdir_format = "<i>%s</i>"
+    mapped_locations = {"~/code/go/src" = "go", "~/code" = "code"}
+
+[[blocks]]
+alignment = "left"
+type = "prompt"
+
+  [[blocks.segments]]
+  foreground = "#6C6C6C"
+  style = "plain"
+  template = " {{ .HEAD }}{{ if .Working.Changed }} <#FFAFD7>*</>{{ end }}"
+  type = "git"
+
+    [blocks.segments.properties]
+    branch_ahead_icon = "<#88C0D0>⇡ </>"
+    branch_behind_icon = "<#88C0D0>⇣ </>"
+    branch_icon = ""
+    fetch_status = true
+    fetch_upstream_icon = true
+    github_icon = ""
+
+[[blocks]]
+alignment = "left"
+type = "prompt"
+
+  [[blocks.segments]]
+  foreground = "#A3BE8C"
+  style = "plain"
+  template = " {{ .FormattedMs }}"
+  type = "executiontime"
+
+    [blocks.segments.properties]
+    style = "austin"
+    threshold = 2000
+
+# --- Approov role badge (see github.com/devenney/approov-prompt) ---
+# Rendered as RPROMPT so it floats at the far right of the terminal.
+# Renders nothing when APPROOV_ROLE is unset.
+[[blocks]]
+alignment = "right"
+type = "rprompt"
+
+  [[blocks.segments]]
+  foreground = "#F5E0DC"
+  style = "plain"
+  type = "text"
+  background_templates = [
+    '{{ if hasPrefix "admin:" .Env.APPROOV_ROLE }}#FF5555{{ end }}',
+    '{{ if hasPrefix "automation:" .Env.APPROOV_ROLE }}#FFA500{{ end }}',
+    '{{ if hasPrefix "dev:" .Env.APPROOV_ROLE }}#2ECC71{{ end }}',
+    '#5E81AC',
+  ]
+  template = '{{ if .Env.APPROOV_ROLE }}{{ $parts := splitList ":" .Env.APPROOV_ROLE }} {{ index $parts 1 }} ({{ index $parts 0 | upper }}) {{ end }}'
+
+[[blocks]]
+alignment = "left"
+newline = true
+type = "prompt"
+
+  [[blocks.segments]]
+  foreground = "#B48EAD"
+  foreground_templates = [ "{{ if gt .Code 0 }}#BF616A{{ end }}" ]
+  style = "plain"
+  template = "❯ "
+  type = "status"
+
+    [blocks.segments.properties]
+    always_enabled = true
+
+[transient_prompt]
+foreground = "#B48EAD"
+foreground_templates = [ "{{ if gt .Code 0 }}#BF616A{{ end }}" ]
+template = "❯ "

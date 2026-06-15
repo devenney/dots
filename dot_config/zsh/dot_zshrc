@@ -1,29 +1,53 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# --- Antidote ---
-source ${ZDOTDIR:-~}/.antidote/antidote.zsh
-
-antidote load
-
-# --- Keybindings ---
+# --- Keybindings (vi mode must be set before plugins) ---
 bindkey -v
-source ${ZDOTDIR:-~}/.zkbd.sh
-WORDCHARS='*?_-.[]~=&;!#$%^(){}<>' # break words on delimiters
+WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
 bindkey '^[b' backward-word
 bindkey '^[f' forward-word
 bindkey '^[^?' backward-kill-word
 bindkey '^[d' kill-word
 
-# --- Aliases ---
-alias ls='ls --color'
-alias tmux='tmux -2'
+# --- Autosuggestions (must be before antidote load) ---
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6C7086,italic'
 
-# --- Shell Integrations ---
+# --- Completions (must be before antidote load for fzf-tab) ---
+fpath=("${ZDOTDIR:-~}/completions" $fpath)
+autoload -U compinit
+compinit -u
+setopt globdots
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' menu no
+
+# --- Antidote ---
+source ${ZDOTDIR:-~}/.antidote/antidote.zsh
+
+# Regenerate bundle when the plugins list is newer or the bundle is empty.
+_zsh_plugins=${ZDOTDIR:-~}/.zsh_plugins.txt
+_zsh_plugins_bundle=${ZDOTDIR:-~}/.zsh_plugins.zsh
+[[ -s $_zsh_plugins_bundle && $_zsh_plugins_bundle -nt $_zsh_plugins ]] || \
+  antidote bundle <$_zsh_plugins >|$_zsh_plugins_bundle
+source $_zsh_plugins_bundle
+unset _zsh_plugins _zsh_plugins_bundle
+
+# --- fzf-tab configuration ---
+zstyle ':fzf-tab:*' switch-group '<' '>'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 $realpath'
+zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls -1 $realpath'
+
+# --- Terminal key bindings ---
+# Note: forward-char is wrapped by zsh-autosuggestions — pressing right arrow at
+# end of a suggestion accepts it; elsewhere it moves the cursor normally.
+source ${ZDOTDIR:-~}/.zkbd.sh
+
+# --- Aliases ---
+if ls --color /dev/null &>/dev/null 2>&1; then
+  alias ls='ls --color'
+else
+  alias ls='ls -G'
+fi
+
+# --- Shell integrations ---
 eval "$(fzf --zsh)"
 
 # --- History ---
@@ -39,17 +63,8 @@ setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
 
-# --- Completions ---
-setopt globdots
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-zstyle ':completion:*' menu no
-fpath=("${ZDOTDIR:-~}/completions" $fpath)
-autoload -U compinit
-compinit -u
-
 # --- goenv ---
 eval "$(goenv init -)"
 
-# To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
-[[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
+# --- oh-my-posh ---
+eval "$(oh-my-posh init zsh --config ${ZDOTDIR:-~}/.omp.toml)"
