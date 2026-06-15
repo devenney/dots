@@ -1,15 +1,12 @@
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "main",
   build = ":TSUpdate",
   opts = {
-    -- lua, markdown, and vim are bundled with Neovim 0.9+. Installing them
-    -- via nvim-treesitter creates an ABI conflict that causes range() nil errors.
+    -- lua, markdown, and vim are bundled with Neovim 0.9+ so are excluded here.
     ensure_installed = { "bash", "gitcommit", "gitignore", "go", "gomod", "gosum", "gowork", "toml", "yaml" },
-    highlight = { enable = true },
-    indent = { enable = true },
   },
   config = function(_, opts)
-    require("nvim-treesitter.configs").setup(opts)
+    require("nvim-treesitter").setup(opts)
   end,
 }
-
