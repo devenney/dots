@@ -15,10 +15,12 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Line Numbering
+-- Editor
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.scrolloff = 8
+vim.o.signcolumn = "yes"
+vim.o.updatetime = 250
 
 -- Indentation
 vim.o.tabstop = 2
