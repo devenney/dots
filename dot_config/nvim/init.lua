@@ -29,7 +29,7 @@ vim.o.smartindent = true
 -- Keymapping
 vim.g.mapleader = " "
 local map = vim.keymap.set
-map("n", "<leader>e", "<cmd>Ex<cr>")
+map("n", "<leader>pv", "<cmd>Ex<cr>", { desc = "Project view (netrw)" })
 
 -- Imports
 require("config.autocmds")
