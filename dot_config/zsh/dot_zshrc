@@ -8,7 +8,7 @@ bindkey '^[d' kill-word
 
 # --- Autosuggestions (must be before antidote load) ---
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6C7086,italic'
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=60'
 
 # --- Completions (must be before antidote load for fzf-tab) ---
 fpath=("${ZDOTDIR:-~}/completions" $fpath)
