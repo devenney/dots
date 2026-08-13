@@ -1,2 +1,13 @@
 # --- GPG ---
 export GPG_TTY=$(tty)
+
+# --- Homebrew ---
+# Must run here (not .zshenv): /etc/zprofile's path_helper rebuilds PATH after
+# .zshenv and demotes /opt/homebrew/bin; .zprofile runs after path_helper, so
+# this prepend survives and brew tools (e.g. bash 5.x) win over /bin.
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Keg-only formulas — brew deliberately does not symlink these into
+# /opt/homebrew/bin, so they need explicit PATH entries.
+export PATH="/opt/homebrew/opt/openjdk@11/bin:$PATH"
+export PATH="/opt/homebrew/opt/gradle@7/bin:$PATH"
